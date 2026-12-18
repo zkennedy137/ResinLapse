@@ -1,6 +1,10 @@
-# ResinLapse
+<p align="center">
+  <img src="icon.png" alt="ResinLapse icon" width="160">
+</p>
 
-Webcam time-lapse recorder for macOS, Windows and Linux, with a desktop GUI and an optional web UI.
+<h1 align="center">ResinLapse</h1>
+
+<p align="center">Webcam time-lapse recorder for macOS, Windows and Linux, with a desktop GUI and an optional web UI.</p>
 
 ## Run from source
 
