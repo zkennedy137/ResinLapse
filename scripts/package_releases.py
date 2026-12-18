@@ -126,10 +126,9 @@ def make_ios() -> Path | None:
     (stage / "INSTALL.txt").write_text(
         "ResinLapse for iPhone/iPad - install\n"
         "====================================\n\n"
-        "Signed for the device(s) in the development provisioning profile.\n\n"
-        "Easiest: on the device, open the over-the-air install page in Safari:\n"
-        "    https://example.com/resinlapse/\n\n"
-        "Or from a computer with libimobiledevice:\n"
+        "Signed for the device(s) in the development provisioning profile, so it\n"
+        "installs only on those devices.\n\n"
+        "From a computer with libimobiledevice:\n"
         "    ideviceinstaller -i ResinLapse.ipa\n\n"
         "Or with Sideloadly / AltStore / TrollStore, pointed at ResinLapse.ipa.\n\n"
         "To rebuild from source on Linux/macOS:  cd ios && ./build_objc.sh\n")
