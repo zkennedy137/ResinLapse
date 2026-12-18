@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>ResinLapse</string>
+    <key>CFBundleDisplayName</key>
+    <string>ResinLapse</string>
+    <key>CFBundleIdentifier</key>
+    <string>app.currant2264.dusk3737</string>
+    <key>CFBundleExecutable</key>
+    <string>ResinLapse</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.4</string>
+    <key>CFBundleVersion</key>
+    <string>5</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>MinimumOSVersion</key>
+    <string>15.0</string>
+    <key>UIDeviceFamily</key>
+    <array>
+        <integer>1</integer>
+        <integer>2</integer>
+    </array>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>arm64</string>
+    </array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string></string>
+    </dict>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+        <key>UISceneConfigurations</key>
+        <dict>
+            <key>UIWindowSceneSessionRoleApplication</key>
+            <array>
+                <dict>
+                    <key>UISceneConfigurationName</key>
+                    <string>Default</string>
+                    <key>UISceneDelegateClassName</key>
+                    <string>TLSceneDelegate</string>
+                </dict>
+            </array>
+        </dict>
+    </dict>
+    <!-- Talks to a desktop on the local network over plain HTTP. -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>ResinLapse connects to the computer running the ResinLapse desktop app on your local network to show the live camera feed and your recordings.</string>
+    <!-- The desktop app serves plain HTTP, by LAN IP or by a public hostname.
+         NSAllowsArbitraryLoads alone allows cleartext to any host. Do NOT also add
+         NSAllowsLocalNetworking: when both are present, iOS 10+ IGNORES
+         NSAllowsArbitraryLoads and only the local-networking key applies, which does
+         not cover a public hostname. (Local-network *permission* is separate and is
+         still declared via NSLocalNetworkUsageDescription above.) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+    </dict>
+</dict>
+</plist>

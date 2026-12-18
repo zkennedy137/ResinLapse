@@ -1,0 +1,5 @@
+PySide6>=6.5
+opencv-python-headless>=4.8
+numpy
+imageio-ffmpeg>=0.5
+cv2-enumerate-cameras>=1.1; sys_platform != "linux"

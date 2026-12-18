@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Entitlements embedded in the signature. Deliberately minimal: a webcam client
+  needs none of the broad entitlements the provisioning profile happens to grant.
+  These four are what the development profile requires for an on-device install.
+  get-task-allow is true for a development build (allows the debugger); set it to
+  false when signing with the distribution identity.
+-->
+<plist version="1.0">
+<dict>
+    <key>application-identifier</key>
+    <string>K2PEWHE3UW.app.currant2264.dusk3737</string>
+    <key>com.apple.developer.team-identifier</key>
+    <string>K2PEWHE3UW</string>
+    <key>get-task-allow</key>
+    <true/>
+    <key>keychain-access-groups</key>
+    <array>
+        <string>K2PEWHE3UW.app.currant2264.dusk3737</string>
+    </array>
+</dict>
+</plist>

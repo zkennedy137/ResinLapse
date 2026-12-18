@@ -1,0 +1,32 @@
+# Builds the standalone app on every platform. PyInstaller cannot cross-compile,
+# so each OS builds its own. Run it from the Actions tab or by pushing a v* tag.
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04,    name: linux-x86_64 }
+          - { os: windows-latest,  name: windows-x86_64 }
+          - { os: macos-latest,    name: macos-arm64 }
+          - { os: macos-15-intel,  name: macos-x86_64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python build.py --no-venv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ResinLapse-${{ matrix.name }}
+          path: |
+            dist/ResinLapse-*.zip
+            dist/ResinLapse-*.tar.xz
