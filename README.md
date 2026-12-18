@@ -55,8 +55,8 @@ The list contains every camera the app is allowed to open; **Refresh** rescans a
 | System | Command |
 | --- | --- |
 | macOS | double-click `build.command` (or run `./build.command`) |
+| Windows | run `build.bat` (or double-click it) |
 | Linux | `bash build.sh` |
-| Windows | `build.bat` (or double-click it) |
 
 These launchers look for Python 3.10 or newer. If there is none, they offer to install it — on macOS and
 Windows the official installer from python.org (signature checked before it runs), on Linux through
