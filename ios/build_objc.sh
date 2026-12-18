@@ -58,6 +58,10 @@ echo "Linking ..."
 echo "Assembling bundle ..."
 cp "$SRC/Info.plist" "$APPDIR/Info.plist"
 printf 'APPL????' > "$APPDIR/PkgInfo"
+# App icons (loose PNGs referenced by CFBundleIcons in Info.plist)
+if compgen -G "$SRC/icons/*.png" > /dev/null; then
+  cp "$SRC"/icons/*.png "$APPDIR"/
+fi
 
 echo "Signing with $(basename "$P12") + $(basename "$PROFILE") ..."
 # Sign the .app in place (no -o): zsign's own .ipa packaging has misbehaved here,

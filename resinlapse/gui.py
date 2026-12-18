@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import sys
+from pathlib import Path
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QImage, QPixmap
+from PySide6.QtGui import QIcon, QImage, QPixmap
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout, QGroupBox,
     QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton, QSizePolicy,
@@ -308,11 +310,23 @@ def _request_camera_permission(app: QApplication, window: MainWindow) -> None:
         pass
 
 
+def app_icon() -> QIcon:
+    """The app icon, found both when run from source and inside a PyInstaller bundle."""
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    for name in ("resinlapse/assets/icon.png", "assets/icon.png"):
+        p = base / name
+        if p.exists():
+            return QIcon(str(p))
+    return QIcon()
+
+
 def run(test_camera: bool = False) -> int:
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
+    app.setWindowIcon(app_icon())
     core = Core(test_camera=test_camera)
     window = MainWindow(core)
+    window.setWindowIcon(app_icon())
     window.show()
     if sys.platform == "darwin":
         _request_camera_permission(app, window)
