@@ -54,7 +54,7 @@ The list contains every camera the app is allowed to open; **Refresh** rescans a
 
 | System | Command |
 | --- | --- |
-| macOS | `bash build.sh` (or double-click `build.command`) |
+| macOS | double-click `build.command` (or run `./build.command`) |
 | Linux | `bash build.sh` |
 | Windows | `build.bat` (or double-click it) |
 
