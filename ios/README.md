@@ -16,7 +16,7 @@ There are two implementations of the same app:
 
 | Version | Source | Builds where |
 | --- | --- | --- |
-| **Objective-C / UIKit** | `TimeLapseObjC/` | **This Linux machine** (and macOS) |
+| **Objective-C / UIKit** | `ResinLapseObjC/` | **This Linux machine** (and macOS) |
 | SwiftUI | `ResinLapse/` | macOS + Xcode only |
 
 The SwiftUI version is cleaner modern code, but **cannot be built on Linux**: Apple's iOS SDK
@@ -84,13 +84,13 @@ Use any signed-IPA installer for the registered device: Sideloadly, AltStore, Tr
 
 | File | Purpose |
 | --- | --- |
-| `TimeLapseObjC/main.m` | Entry point |
-| `TimeLapseObjC/TLAppDelegate.*` / `TLSceneDelegate.m` | App/scene lifecycle, connect↔main switch |
-| `TimeLapseObjC/TLModel.*` | Server address, web API calls, polling, state |
-| `TimeLapseObjC/TLMJPEGView.*` | Decodes the live MJPEG feed |
-| `TimeLapseObjC/TLConnectViewController.*` | Enter the computer's address |
-| `TimeLapseObjC/TLMainViewController.*` | Feed, camera menu, start/stop, videos, sidebar |
-| `TimeLapseObjC/TLImagesViewController.*` | Images grid, sort, full-size viewer |
-| `TimeLapseObjC/Info.plist` | Bundle id, scene manifest, local-network permission, ATS |
+| `ResinLapseObjC/main.m` | Entry point |
+| `ResinLapseObjC/TLAppDelegate.*` / `TLSceneDelegate.m` | App/scene lifecycle, connect↔main switch |
+| `ResinLapseObjC/TLModel.*` | Server address, web API calls, polling, state |
+| `ResinLapseObjC/TLMJPEGView.*` | Decodes the live MJPEG feed |
+| `ResinLapseObjC/TLConnectViewController.*` | Enter the computer's address |
+| `ResinLapseObjC/TLMainViewController.*` | Feed, camera menu, start/stop, videos, sidebar |
+| `ResinLapseObjC/TLImagesViewController.*` | Images grid, sort, full-size viewer |
+| `ResinLapseObjC/Info.plist` | Bundle id, scene manifest, local-network permission, ATS |
 | `entitlements.plist` | Signing entitlements (minimal) |
 | `build_objc.sh` | Linux cross-compile + sign pipeline |

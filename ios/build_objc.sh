@@ -24,7 +24,7 @@ SDK_IOS="${SDK_IOS:-27.2}"
 ARCH="${ARCH:-arm64}"
 
 APP_NAME="ResinLapse"
-SRC="TimeLapseObjC"
+SRC="ResinLapseObjC"
 BUILD="build-objc"
 APPDIR="$BUILD/Payload/$APP_NAME.app"
 
